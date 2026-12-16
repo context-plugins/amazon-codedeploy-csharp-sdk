@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<BatchGetApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.BatchGetApplicationsAsResult(new BatchGetApplicationsRequest
+{
+    XAmzTarget = XAmzTarget.CodeDeploy20141006BatchGetApplications,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<BatchGetApplicationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetApplicationsError](src/AmazonCodedeploy/Errors/BatchGetApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetApplicationsError&gt;&gt; BatchGetApplicationsAsResult(BatchGetApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.CreateApplicationAsResult(new CreateApplicationRequest
+{
+    XAmzTarget = XAmzTargetCreateApplication.CodeDeploy20141006CreateApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonCodedeploy/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DeleteApplicationAsResult(new DeleteApplicationRequest
+{
+    XAmzTarget = XAmzTargetDeleteApplication.CodeDeploy20141006DeleteApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonCodedeploy/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +330,29 @@ catch (ApiException<GetApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.GetApplicationAsResult(new GetApplicationRequest
+{
+    XAmzTarget = XAmzTargetGetApplication.CodeDeploy20141006GetApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +371,8 @@ catch (ApiException<GetApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetApplicationError](src/AmazonCodedeploy/Errors/GetApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetApplicationError&gt;&gt; GetApplicationAsResult(GetApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -323,6 +423,29 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.ListApplicationsAsResult(new ListApplicationsRequest
+{
+    XAmzTarget = XAmzTargetListApplications.CodeDeploy20141006ListApplications,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -341,6 +464,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonCodedeploy/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -391,6 +516,29 @@ catch (ApiException<UpdateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.UpdateApplicationAsResult(new UpdateApplicationRequest
+{
+    XAmzTarget = XAmzTargetUpdateApplication.CodeDeploy20141006UpdateApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -409,6 +557,8 @@ catch (ApiException<UpdateApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[UpdateApplicationError](src/AmazonCodedeploy/Errors/UpdateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateApplicationError&gt;&gt; UpdateApplicationAsResult(UpdateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -463,6 +613,29 @@ catch (ApiException<AddTagsToOnPremisesInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.AddTagsToOnPremisesInstancesAsResult(new AddTagsToOnPremisesInstancesRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeDeployAwsCodedeployApi.CodeDeploy20141006AddTagsToOnPremisesInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -481,6 +654,8 @@ catch (ApiException<AddTagsToOnPremisesInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[AddTagsToOnPremisesInstancesError](src/AmazonCodedeploy/Errors/AddTagsToOnPremisesInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsToOnPremisesInstancesError&gt;&gt; AddTagsToOnPremisesInstancesAsResult(AddTagsToOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,6 +706,29 @@ catch (ApiException<BatchGetApplicationRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetApplicationRevisionsAsResult(new BatchGetApplicationRevisionsRequest
+{
+    XAmzTarget = XAmzTargetBatchGetApplicationRevisions.CodeDeploy20141006BatchGetApplicationRevisions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -549,6 +747,8 @@ catch (ApiException<BatchGetApplicationRevisionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetApplicationRevisionsError](src/AmazonCodedeploy/Errors/BatchGetApplicationRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetApplicationRevisionsError&gt;&gt; BatchGetApplicationRevisionsAsResult(BatchGetApplicationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -599,6 +799,29 @@ catch (ApiException<BatchGetApplications2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetApplications2AsResult(new BatchGetApplications2Request
+{
+    XAmzTarget = XAmzTargetBatchGetApplications.CodeDeploy20141006BatchGetApplications,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -617,6 +840,8 @@ catch (ApiException<BatchGetApplications2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetApplications2Error](src/AmazonCodedeploy/Errors/BatchGetApplications2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetApplications2Error&gt;&gt; BatchGetApplications2AsResult(BatchGetApplications2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -667,6 +892,29 @@ catch (ApiException<BatchGetDeploymentGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetDeploymentGroupsAsResult(new BatchGetDeploymentGroupsRequest
+{
+    XAmzTarget = XAmzTargetBatchGetDeploymentGroups.CodeDeploy20141006BatchGetDeploymentGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -685,6 +933,8 @@ catch (ApiException<BatchGetDeploymentGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetDeploymentGroupsError](src/AmazonCodedeploy/Errors/BatchGetDeploymentGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetDeploymentGroupsError&gt;&gt; BatchGetDeploymentGroupsAsResult(BatchGetDeploymentGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -735,6 +985,29 @@ catch (ApiException<BatchGetDeploymentInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetDeploymentInstancesAsResult(new BatchGetDeploymentInstancesRequest
+{
+    XAmzTarget = XAmzTargetBatchGetDeploymentInstances.CodeDeploy20141006BatchGetDeploymentInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -753,6 +1026,8 @@ catch (ApiException<BatchGetDeploymentInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetDeploymentInstancesError](src/AmazonCodedeploy/Errors/BatchGetDeploymentInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetDeploymentInstancesError&gt;&gt; BatchGetDeploymentInstancesAsResult(BatchGetDeploymentInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -803,6 +1078,29 @@ catch (ApiException<BatchGetDeploymentTargetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetDeploymentTargetsAsResult(new BatchGetDeploymentTargetsRequest
+{
+    XAmzTarget = XAmzTargetBatchGetDeploymentTargets.CodeDeploy20141006BatchGetDeploymentTargets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -821,6 +1119,8 @@ catch (ApiException<BatchGetDeploymentTargetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetDeploymentTargetsError](src/AmazonCodedeploy/Errors/BatchGetDeploymentTargetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetDeploymentTargetsError&gt;&gt; BatchGetDeploymentTargetsAsResult(BatchGetDeploymentTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -871,6 +1171,29 @@ catch (ApiException<BatchGetDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetDeploymentsAsResult(new BatchGetDeploymentsRequest
+{
+    XAmzTarget = XAmzTargetBatchGetDeployments.CodeDeploy20141006BatchGetDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -889,6 +1212,8 @@ catch (ApiException<BatchGetDeploymentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetDeploymentsError](src/AmazonCodedeploy/Errors/BatchGetDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetDeploymentsError&gt;&gt; BatchGetDeploymentsAsResult(BatchGetDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -939,6 +1264,29 @@ catch (ApiException<BatchGetOnPremisesInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.BatchGetOnPremisesInstancesAsResult(new BatchGetOnPremisesInstancesRequest
+{
+    XAmzTarget = XAmzTargetBatchGetOnPremisesInstances.CodeDeploy20141006BatchGetOnPremisesInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -957,6 +1305,8 @@ catch (ApiException<BatchGetOnPremisesInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetOnPremisesInstancesError](src/AmazonCodedeploy/Errors/BatchGetOnPremisesInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetOnPremisesInstancesError&gt;&gt; BatchGetOnPremisesInstancesAsResult(BatchGetOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1007,6 +1357,29 @@ catch (ApiException<ContinueDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ContinueDeploymentAsResult(new ContinueDeploymentRequest
+{
+    XAmzTarget = XAmzTargetContinueDeployment.CodeDeploy20141006ContinueDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1025,6 +1398,8 @@ catch (ApiException<ContinueDeploymentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ContinueDeploymentError](src/AmazonCodedeploy/Errors/ContinueDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ContinueDeploymentError&gt;&gt; ContinueDeploymentAsResult(ContinueDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1075,6 +1450,29 @@ catch (ApiException<CreateApplication2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.CreateApplication2AsResult(new CreateApplication2Request
+{
+    XAmzTarget = XAmzTargetCreateApplication.CodeDeploy20141006CreateApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1093,6 +1491,8 @@ catch (ApiException<CreateApplication2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[CreateApplication2Error](src/AmazonCodedeploy/Errors/CreateApplication2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateApplication2Error&gt;&gt; CreateApplication2AsResult(CreateApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1143,6 +1543,29 @@ catch (ApiException<CreateDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.CreateDeploymentAsResult(new CreateDeploymentRequest
+{
+    XAmzTarget = XAmzTargetCreateDeployment.CodeDeploy20141006CreateDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1161,6 +1584,8 @@ catch (ApiException<CreateDeploymentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[CreateDeploymentError](src/AmazonCodedeploy/Errors/CreateDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDeploymentError&gt;&gt; CreateDeploymentAsResult(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1211,6 +1636,29 @@ catch (ApiException<CreateDeploymentConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.CreateDeploymentConfigAsResult(new CreateDeploymentConfigRequest
+{
+    XAmzTarget = XAmzTargetCreateDeploymentConfig.CodeDeploy20141006CreateDeploymentConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1229,6 +1677,8 @@ catch (ApiException<CreateDeploymentConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[CreateDeploymentConfigError](src/AmazonCodedeploy/Errors/CreateDeploymentConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDeploymentConfigError&gt;&gt; CreateDeploymentConfigAsResult(CreateDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1279,6 +1729,29 @@ catch (ApiException<CreateDeploymentGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.CreateDeploymentGroupAsResult(new CreateDeploymentGroupRequest
+{
+    XAmzTarget = XAmzTargetCreateDeploymentGroup.CodeDeploy20141006CreateDeploymentGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1297,6 +1770,8 @@ catch (ApiException<CreateDeploymentGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[CreateDeploymentGroupError](src/AmazonCodedeploy/Errors/CreateDeploymentGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDeploymentGroupError&gt;&gt; CreateDeploymentGroupAsResult(CreateDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1347,6 +1822,29 @@ catch (ApiException<DeleteApplication2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.DeleteApplication2AsResult(new DeleteApplication2Request
+{
+    XAmzTarget = XAmzTargetDeleteApplication.CodeDeploy20141006DeleteApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1365,6 +1863,8 @@ catch (ApiException<DeleteApplication2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[DeleteApplication2Error](src/AmazonCodedeploy/Errors/DeleteApplication2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteApplication2Error&gt;&gt; DeleteApplication2AsResult(DeleteApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1415,6 +1915,29 @@ catch (ApiException<DeleteDeploymentConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.DeleteDeploymentConfigAsResult(new DeleteDeploymentConfigRequest
+{
+    XAmzTarget = XAmzTargetDeleteDeploymentConfig.CodeDeploy20141006DeleteDeploymentConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1433,6 +1956,8 @@ catch (ApiException<DeleteDeploymentConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[DeleteDeploymentConfigError](src/AmazonCodedeploy/Errors/DeleteDeploymentConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeploymentConfigError&gt;&gt; DeleteDeploymentConfigAsResult(DeleteDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1483,6 +2008,29 @@ catch (ApiException<DeleteDeploymentGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.DeleteDeploymentGroupAsResult(new DeleteDeploymentGroupRequest
+{
+    XAmzTarget = XAmzTargetDeleteDeploymentGroup.CodeDeploy20141006DeleteDeploymentGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1501,6 +2049,8 @@ catch (ApiException<DeleteDeploymentGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[DeleteDeploymentGroupError](src/AmazonCodedeploy/Errors/DeleteDeploymentGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeploymentGroupError&gt;&gt; DeleteDeploymentGroupAsResult(DeleteDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1551,6 +2101,29 @@ catch (ApiException<DeleteGitHubAccountTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.DeleteGitHubAccountTokenAsResult(new DeleteGitHubAccountTokenRequest
+{
+    XAmzTarget = XAmzTargetDeleteGitHubAccountToken.CodeDeploy20141006DeleteGitHubAccountToken,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1569,6 +2142,8 @@ catch (ApiException<DeleteGitHubAccountTokenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[DeleteGitHubAccountTokenError](src/AmazonCodedeploy/Errors/DeleteGitHubAccountTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteGitHubAccountTokenError&gt;&gt; DeleteGitHubAccountTokenAsResult(DeleteGitHubAccountTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1616,6 +2191,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.DeleteResourcesByExternalIdAsResult(new DeleteResourcesByExternalIdRequest
+{
+    XAmzTarget = XAmzTargetDeleteResourcesByExternalId.CodeDeploy20141006DeleteResourcesByExternalId,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1634,6 +2229,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCodedeploy/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteResourcesByExternalIdAsResult(DeleteResourcesByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1684,6 +2281,29 @@ catch (ApiException<DeregisterOnPremisesInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.DeregisterOnPremisesInstanceAsResult(new DeregisterOnPremisesInstanceRequest
+{
+    XAmzTarget = XAmzTargetDeregisterOnPremisesInstance.CodeDeploy20141006DeregisterOnPremisesInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1702,6 +2322,8 @@ catch (ApiException<DeregisterOnPremisesInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[DeregisterOnPremisesInstanceError](src/AmazonCodedeploy/Errors/DeregisterOnPremisesInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeregisterOnPremisesInstanceError&gt;&gt; DeregisterOnPremisesInstanceAsResult(DeregisterOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1752,6 +2374,29 @@ catch (ApiException<GetApplication2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetApplication2AsResult(new GetApplication2Request
+{
+    XAmzTarget = XAmzTargetGetApplication.CodeDeploy20141006GetApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1770,6 +2415,8 @@ catch (ApiException<GetApplication2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetApplication2Error](src/AmazonCodedeploy/Errors/GetApplication2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetApplication2Error&gt;&gt; GetApplication2AsResult(GetApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1820,6 +2467,29 @@ catch (ApiException<GetApplicationRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetApplicationRevisionAsResult(new GetApplicationRevisionRequest
+{
+    XAmzTarget = XAmzTargetGetApplicationRevision.CodeDeploy20141006GetApplicationRevision,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1838,6 +2508,8 @@ catch (ApiException<GetApplicationRevisionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetApplicationRevisionError](src/AmazonCodedeploy/Errors/GetApplicationRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetApplicationRevisionError&gt;&gt; GetApplicationRevisionAsResult(GetApplicationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1888,6 +2560,29 @@ catch (ApiException<GetDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetDeploymentAsResult(new GetDeploymentRequest
+{
+    XAmzTarget = XAmzTargetGetDeployment.CodeDeploy20141006GetDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1906,6 +2601,8 @@ catch (ApiException<GetDeploymentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentError](src/AmazonCodedeploy/Errors/GetDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeploymentError&gt;&gt; GetDeploymentAsResult(GetDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1956,6 +2653,29 @@ catch (ApiException<GetDeploymentConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetDeploymentConfigAsResult(new GetDeploymentConfigRequest
+{
+    XAmzTarget = XAmzTargetGetDeploymentConfig.CodeDeploy20141006GetDeploymentConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1974,6 +2694,8 @@ catch (ApiException<GetDeploymentConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentConfigError](src/AmazonCodedeploy/Errors/GetDeploymentConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeploymentConfigError&gt;&gt; GetDeploymentConfigAsResult(GetDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2024,6 +2746,29 @@ catch (ApiException<GetDeploymentGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetDeploymentGroupAsResult(new GetDeploymentGroupRequest
+{
+    XAmzTarget = XAmzTargetGetDeploymentGroup.CodeDeploy20141006GetDeploymentGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2042,6 +2787,8 @@ catch (ApiException<GetDeploymentGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentGroupError](src/AmazonCodedeploy/Errors/GetDeploymentGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeploymentGroupError&gt;&gt; GetDeploymentGroupAsResult(GetDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2092,6 +2839,29 @@ catch (ApiException<GetDeploymentInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetDeploymentInstanceAsResult(new GetDeploymentInstanceRequest
+{
+    XAmzTarget = XAmzTargetGetDeploymentInstance.CodeDeploy20141006GetDeploymentInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2110,6 +2880,8 @@ catch (ApiException<GetDeploymentInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentInstanceError](src/AmazonCodedeploy/Errors/GetDeploymentInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeploymentInstanceError&gt;&gt; GetDeploymentInstanceAsResult(GetDeploymentInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2160,6 +2932,29 @@ catch (ApiException<GetDeploymentTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetDeploymentTargetAsResult(new GetDeploymentTargetRequest
+{
+    XAmzTarget = XAmzTargetGetDeploymentTarget.CodeDeploy20141006GetDeploymentTarget,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2178,6 +2973,8 @@ catch (ApiException<GetDeploymentTargetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetDeploymentTargetError](src/AmazonCodedeploy/Errors/GetDeploymentTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeploymentTargetError&gt;&gt; GetDeploymentTargetAsResult(GetDeploymentTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2228,6 +3025,29 @@ catch (ApiException<GetOnPremisesInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.GetOnPremisesInstanceAsResult(new GetOnPremisesInstanceRequest
+{
+    XAmzTarget = XAmzTargetGetOnPremisesInstance.CodeDeploy20141006GetOnPremisesInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2246,6 +3066,8 @@ catch (ApiException<GetOnPremisesInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetOnPremisesInstanceError](src/AmazonCodedeploy/Errors/GetOnPremisesInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetOnPremisesInstanceError&gt;&gt; GetOnPremisesInstanceAsResult(GetOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2296,6 +3118,29 @@ catch (ApiException<ListApplicationRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListApplicationRevisionsAsResult(new ListApplicationRevisionsRequest
+{
+    XAmzTarget = XAmzTargetListApplicationRevisions.CodeDeploy20141006ListApplicationRevisions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2314,6 +3159,8 @@ catch (ApiException<ListApplicationRevisionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListApplicationRevisionsError](src/AmazonCodedeploy/Errors/ListApplicationRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListApplicationRevisionsError&gt;&gt; ListApplicationRevisionsAsResult(ListApplicationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2364,6 +3211,29 @@ catch (ApiException<ListApplications2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListApplications2AsResult(new ListApplications2Request
+{
+    XAmzTarget = XAmzTargetListApplications.CodeDeploy20141006ListApplications,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2382,6 +3252,8 @@ catch (ApiException<ListApplications2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListApplications2Error](src/AmazonCodedeploy/Errors/ListApplications2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListApplications2Error&gt;&gt; ListApplications2AsResult(ListApplications2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2432,6 +3304,29 @@ catch (ApiException<ListDeploymentConfigsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListDeploymentConfigsAsResult(new ListDeploymentConfigsRequest
+{
+    XAmzTarget = XAmzTargetListDeploymentConfigs.CodeDeploy20141006ListDeploymentConfigs,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2450,6 +3345,8 @@ catch (ApiException<ListDeploymentConfigsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListDeploymentConfigsError](src/AmazonCodedeploy/Errors/ListDeploymentConfigsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDeploymentConfigsError&gt;&gt; ListDeploymentConfigsAsResult(ListDeploymentConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2500,6 +3397,29 @@ catch (ApiException<ListDeploymentGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListDeploymentGroupsAsResult(new ListDeploymentGroupsRequest
+{
+    XAmzTarget = XAmzTargetListDeploymentGroups.CodeDeploy20141006ListDeploymentGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2518,6 +3438,8 @@ catch (ApiException<ListDeploymentGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListDeploymentGroupsError](src/AmazonCodedeploy/Errors/ListDeploymentGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDeploymentGroupsError&gt;&gt; ListDeploymentGroupsAsResult(ListDeploymentGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2568,6 +3490,29 @@ catch (ApiException<ListDeploymentInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListDeploymentInstancesAsResult(new ListDeploymentInstancesRequest
+{
+    XAmzTarget = XAmzTargetListDeploymentInstances.CodeDeploy20141006ListDeploymentInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2586,6 +3531,8 @@ catch (ApiException<ListDeploymentInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListDeploymentInstancesError](src/AmazonCodedeploy/Errors/ListDeploymentInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDeploymentInstancesError&gt;&gt; ListDeploymentInstancesAsResult(ListDeploymentInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2636,6 +3583,29 @@ catch (ApiException<ListDeploymentTargetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListDeploymentTargetsAsResult(new ListDeploymentTargetsRequest
+{
+    XAmzTarget = XAmzTargetListDeploymentTargets.CodeDeploy20141006ListDeploymentTargets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2654,6 +3624,8 @@ catch (ApiException<ListDeploymentTargetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListDeploymentTargetsError](src/AmazonCodedeploy/Errors/ListDeploymentTargetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDeploymentTargetsError&gt;&gt; ListDeploymentTargetsAsResult(ListDeploymentTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2704,6 +3676,29 @@ catch (ApiException<ListDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListDeploymentsAsResult(new ListDeploymentsRequest
+{
+    XAmzTarget = XAmzTargetListDeployments.CodeDeploy20141006ListDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2722,6 +3717,8 @@ catch (ApiException<ListDeploymentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListDeploymentsError](src/AmazonCodedeploy/Errors/ListDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDeploymentsError&gt;&gt; ListDeploymentsAsResult(ListDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2772,6 +3769,29 @@ catch (ApiException<ListGitHubAccountTokenNamesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListGitHubAccountTokenNamesAsResult(new ListGitHubAccountTokenNamesRequest
+{
+    XAmzTarget = XAmzTargetListGitHubAccountTokenNames.CodeDeploy20141006ListGitHubAccountTokenNames,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2790,6 +3810,8 @@ catch (ApiException<ListGitHubAccountTokenNamesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListGitHubAccountTokenNamesError](src/AmazonCodedeploy/Errors/ListGitHubAccountTokenNamesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGitHubAccountTokenNamesError&gt;&gt; ListGitHubAccountTokenNamesAsResult(ListGitHubAccountTokenNamesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2840,6 +3862,29 @@ catch (ApiException<ListOnPremisesInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListOnPremisesInstancesAsResult(new ListOnPremisesInstancesRequest
+{
+    XAmzTarget = XAmzTargetListOnPremisesInstances.CodeDeploy20141006ListOnPremisesInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2858,6 +3903,8 @@ catch (ApiException<ListOnPremisesInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListOnPremisesInstancesError](src/AmazonCodedeploy/Errors/ListOnPremisesInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListOnPremisesInstancesError&gt;&gt; ListOnPremisesInstancesAsResult(ListOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2908,6 +3955,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.CodeDeploy20141006ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2926,6 +3996,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonCodedeploy/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2976,6 +4048,30 @@ catch (ApiException<PutLifecycleEventHookExecutionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.PutLifecycleEventHookExecutionStatusAsResult(
+    new PutLifecycleEventHookExecutionStatusRequest
+    {
+        XAmzTarget = XAmzTargetPutLifecycleEventHookExecutionStatus.CodeDeploy20141006PutLifecycleEventHookExecutionStatus,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2994,6 +4090,8 @@ catch (ApiException<PutLifecycleEventHookExecutionStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[PutLifecycleEventHookExecutionStatusError](src/AmazonCodedeploy/Errors/PutLifecycleEventHookExecutionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutLifecycleEventHookExecutionStatusError&gt;&gt; PutLifecycleEventHookExecutionStatusAsResult(PutLifecycleEventHookExecutionStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3044,6 +4142,29 @@ catch (ApiException<RegisterApplicationRevisionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.RegisterApplicationRevisionAsResult(new RegisterApplicationRevisionRequest
+{
+    XAmzTarget = XAmzTargetRegisterApplicationRevision.CodeDeploy20141006RegisterApplicationRevision,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3062,6 +4183,8 @@ catch (ApiException<RegisterApplicationRevisionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[RegisterApplicationRevisionError](src/AmazonCodedeploy/Errors/RegisterApplicationRevisionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RegisterApplicationRevisionError&gt;&gt; RegisterApplicationRevisionAsResult(RegisterApplicationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3112,6 +4235,29 @@ catch (ApiException<RegisterOnPremisesInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.RegisterOnPremisesInstanceAsResult(new RegisterOnPremisesInstanceRequest
+{
+    XAmzTarget = XAmzTargetRegisterOnPremisesInstance.CodeDeploy20141006RegisterOnPremisesInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3130,6 +4276,8 @@ catch (ApiException<RegisterOnPremisesInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[RegisterOnPremisesInstanceError](src/AmazonCodedeploy/Errors/RegisterOnPremisesInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RegisterOnPremisesInstanceError&gt;&gt; RegisterOnPremisesInstanceAsResult(RegisterOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3180,6 +4328,30 @@ catch (ApiException<RemoveTagsFromOnPremisesInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.RemoveTagsFromOnPremisesInstancesAsResult(
+    new RemoveTagsFromOnPremisesInstancesRequest
+    {
+        XAmzTarget = XAmzTargetRemoveTagsFromOnPremisesInstances.CodeDeploy20141006RemoveTagsFromOnPremisesInstances,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3198,6 +4370,8 @@ catch (ApiException<RemoveTagsFromOnPremisesInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsFromOnPremisesInstancesError](src/AmazonCodedeploy/Errors/RemoveTagsFromOnPremisesInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsFromOnPremisesInstancesError&gt;&gt; RemoveTagsFromOnPremisesInstancesAsResult(RemoveTagsFromOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3248,6 +4422,30 @@ catch (ApiException<SkipWaitTimeForInstanceTerminationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.SkipWaitTimeForInstanceTerminationAsResult(
+    new SkipWaitTimeForInstanceTerminationRequest
+    {
+        XAmzTarget = XAmzTargetSkipWaitTimeForInstanceTermination.CodeDeploy20141006SkipWaitTimeForInstanceTermination,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3266,6 +4464,8 @@ catch (ApiException<SkipWaitTimeForInstanceTerminationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[SkipWaitTimeForInstanceTerminationError](src/AmazonCodedeploy/Errors/SkipWaitTimeForInstanceTerminationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SkipWaitTimeForInstanceTerminationError&gt;&gt; SkipWaitTimeForInstanceTerminationAsResult(SkipWaitTimeForInstanceTerminationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3316,6 +4516,29 @@ catch (ApiException<StopDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.StopDeploymentAsResult(new StopDeploymentRequest
+{
+    XAmzTarget = XAmzTargetStopDeployment.CodeDeploy20141006StopDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3334,6 +4557,8 @@ catch (ApiException<StopDeploymentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[StopDeploymentError](src/AmazonCodedeploy/Errors/StopDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopDeploymentError&gt;&gt; StopDeploymentAsResult(StopDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3384,6 +4609,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.TagResourceAsResult(new TagResourceRequest
+{
+    XAmzTarget = XAmzTargetTagResource.CodeDeploy20141006TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3402,6 +4650,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonCodedeploy/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3452,6 +4702,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.UntagResourceAsResult(new UntagResourceRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.CodeDeploy20141006UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3470,6 +4743,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonCodedeploy/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3520,6 +4795,29 @@ catch (ApiException<UpdateApplication2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.UpdateApplication2AsResult(new UpdateApplication2Request
+{
+    XAmzTarget = XAmzTargetUpdateApplication.CodeDeploy20141006UpdateApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3538,6 +4836,8 @@ catch (ApiException<UpdateApplication2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[UpdateApplication2Error](src/AmazonCodedeploy/Errors/UpdateApplication2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateApplication2Error&gt;&gt; UpdateApplication2AsResult(UpdateApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3588,6 +4888,29 @@ catch (ApiException<UpdateDeploymentGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsCodedeploy.UpdateDeploymentGroupAsResult(new UpdateDeploymentGroupRequest
+{
+    XAmzTarget = XAmzTargetUpdateDeploymentGroup.CodeDeploy20141006UpdateDeploymentGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3606,6 +4929,8 @@ catch (ApiException<UpdateDeploymentGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[UpdateDeploymentGroupError](src/AmazonCodedeploy/Errors/UpdateDeploymentGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDeploymentGroupError&gt;&gt; UpdateDeploymentGroupAsResult(UpdateDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3660,6 +4985,29 @@ catch (ApiException<BatchGetDeployments2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deployments.BatchGetDeployments2AsResult(new BatchGetDeployments2Request
+{
+    XAmzTarget = XAmzTargetBatchGetDeployments.CodeDeploy20141006BatchGetDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3678,6 +5026,8 @@ catch (ApiException<BatchGetDeployments2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[BatchGetDeployments2Error](src/AmazonCodedeploy/Errors/BatchGetDeployments2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetDeployments2Error&gt;&gt; BatchGetDeployments2AsResult(BatchGetDeployments2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3728,6 +5078,29 @@ catch (ApiException<CreateDeployment2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deployments.CreateDeployment2AsResult(new CreateDeployment2Request
+{
+    XAmzTarget = XAmzTargetCreateDeployment.CodeDeploy20141006CreateDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3746,6 +5119,8 @@ catch (ApiException<CreateDeployment2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[CreateDeployment2Error](src/AmazonCodedeploy/Errors/CreateDeployment2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDeployment2Error&gt;&gt; CreateDeployment2AsResult(CreateDeployment2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3796,6 +5171,29 @@ catch (ApiException<GetDeployment2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deployments.GetDeployment2AsResult(new GetDeployment2Request
+{
+    XAmzTarget = XAmzTargetGetDeployment.CodeDeploy20141006GetDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3814,6 +5212,8 @@ catch (ApiException<GetDeployment2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[GetDeployment2Error](src/AmazonCodedeploy/Errors/GetDeployment2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeployment2Error&gt;&gt; GetDeployment2AsResult(GetDeployment2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3864,6 +5264,29 @@ catch (ApiException<ListDeployments2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deployments.ListDeployments2AsResult(new ListDeployments2Request
+{
+    XAmzTarget = XAmzTargetListDeployments.CodeDeploy20141006ListDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3882,6 +5305,8 @@ catch (ApiException<ListDeployments2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[ListDeployments2Error](src/AmazonCodedeploy/Errors/ListDeployments2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDeployments2Error&gt;&gt; ListDeployments2AsResult(ListDeployments2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3932,6 +5357,29 @@ catch (ApiException<StopDeployment2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deployments.StopDeployment2AsResult(new StopDeployment2Request
+{
+    XAmzTarget = XAmzTargetStopDeployment.CodeDeploy20141006StopDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3950,6 +5398,8 @@ catch (ApiException<StopDeployment2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodedeploy/Core/Exceptions/ApiException.cs)&lt;[StopDeployment2Error](src/AmazonCodedeploy/Errors/StopDeployment2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopDeployment2Error&gt;&gt; StopDeployment2AsResult(StopDeployment2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

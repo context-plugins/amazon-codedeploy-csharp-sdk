@@ -12,6 +12,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `AddTagsToOnPremisesInstances(AddTagsToOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddTagsToOnPremisesInstancesError>> AddTagsToOnPremisesInstancesAsResult(AddTagsToOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddTagsToOnPremisesInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetApplicationRevisions(BatchGetApplicationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetApplicationRevisionsError>> BatchGetApplicationRevisionsAsResult(BatchGetApplicationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetApplicationRevisionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetApplications2(BatchGetApplications2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetApplications2Error>> BatchGetApplications2AsResult(BatchGetApplications2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetApplications2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetDeploymentGroups(BatchGetDeploymentGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetDeploymentGroupsError>> BatchGetDeploymentGroupsAsResult(BatchGetDeploymentGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetDeploymentGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetDeploymentInstances(BatchGetDeploymentInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetDeploymentInstancesError>> BatchGetDeploymentInstancesAsResult(BatchGetDeploymentInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetDeploymentInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetDeploymentTargets(BatchGetDeploymentTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetDeploymentTargetsError>> BatchGetDeploymentTargetsAsResult(BatchGetDeploymentTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetDeploymentTargetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetDeployments(BatchGetDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetDeploymentsError>> BatchGetDeploymentsAsResult(BatchGetDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `BatchGetOnPremisesInstances(BatchGetOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetOnPremisesInstancesError>> BatchGetOnPremisesInstancesAsResult(BatchGetOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetOnPremisesInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -132,6 +140,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ContinueDeployment(ContinueDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ContinueDeploymentError>> ContinueDeploymentAsResult(ContinueDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ContinueDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +156,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `CreateApplication2(CreateApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateApplication2Error>> CreateApplication2AsResult(CreateApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateApplication2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +172,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `CreateDeployment(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateDeploymentError>> CreateDeploymentAsResult(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +188,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `CreateDeploymentConfig(CreateDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateDeploymentConfigError>> CreateDeploymentConfigAsResult(CreateDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeploymentConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +204,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `CreateDeploymentGroup(CreateDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateDeploymentGroupError>> CreateDeploymentGroupAsResult(CreateDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeploymentGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -207,6 +220,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `DeleteApplication2(DeleteApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteApplication2Error>> DeleteApplication2AsResult(DeleteApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteApplication2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -222,6 +236,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `DeleteDeploymentConfig(DeleteDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDeploymentConfigError>> DeleteDeploymentConfigAsResult(DeleteDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeploymentConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +252,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `DeleteDeploymentGroup(DeleteDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDeploymentGroupError>> DeleteDeploymentGroupAsResult(DeleteDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeploymentGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -252,6 +268,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `DeleteGitHubAccountToken(DeleteGitHubAccountTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteGitHubAccountTokenError>> DeleteGitHubAccountTokenAsResult(DeleteGitHubAccountTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteGitHubAccountTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -267,6 +284,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `DeleteResourcesByExternalId(DeleteResourcesByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteResourcesByExternalIdAsResult(DeleteResourcesByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -280,6 +298,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `DeregisterOnPremisesInstance(DeregisterOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeregisterOnPremisesInstanceError>> DeregisterOnPremisesInstanceAsResult(DeregisterOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterOnPremisesInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -295,6 +314,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetApplication2(GetApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetApplication2Error>> GetApplication2AsResult(GetApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApplication2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -310,6 +330,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetApplicationRevision(GetApplicationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetApplicationRevisionError>> GetApplicationRevisionAsResult(GetApplicationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApplicationRevisionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -325,6 +346,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetDeployment(GetDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeploymentError>> GetDeploymentAsResult(GetDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -340,6 +362,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetDeploymentConfig(GetDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeploymentConfigError>> GetDeploymentConfigAsResult(GetDeploymentConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -355,6 +378,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetDeploymentGroup(GetDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeploymentGroupError>> GetDeploymentGroupAsResult(GetDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -370,6 +394,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetDeploymentInstance(GetDeploymentInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeploymentInstanceError>> GetDeploymentInstanceAsResult(GetDeploymentInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -385,6 +410,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetDeploymentTarget(GetDeploymentTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeploymentTargetError>> GetDeploymentTargetAsResult(GetDeploymentTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeploymentTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -400,6 +426,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `GetOnPremisesInstance(GetOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetOnPremisesInstanceError>> GetOnPremisesInstanceAsResult(GetOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOnPremisesInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -415,6 +442,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListApplicationRevisions(ListApplicationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListApplicationRevisionsError>> ListApplicationRevisionsAsResult(ListApplicationRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListApplicationRevisionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -430,6 +458,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListApplications2(ListApplications2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListApplications2Error>> ListApplications2AsResult(ListApplications2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListApplications2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -445,6 +474,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListDeploymentConfigs(ListDeploymentConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDeploymentConfigsError>> ListDeploymentConfigsAsResult(ListDeploymentConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeploymentConfigsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -460,6 +490,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListDeploymentGroups(ListDeploymentGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDeploymentGroupsError>> ListDeploymentGroupsAsResult(ListDeploymentGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeploymentGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -475,6 +506,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListDeploymentInstances(ListDeploymentInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDeploymentInstancesError>> ListDeploymentInstancesAsResult(ListDeploymentInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeploymentInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -490,6 +522,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListDeploymentTargets(ListDeploymentTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDeploymentTargetsError>> ListDeploymentTargetsAsResult(ListDeploymentTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeploymentTargetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -505,6 +538,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListDeployments(ListDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDeploymentsError>> ListDeploymentsAsResult(ListDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -520,6 +554,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListGitHubAccountTokenNames(ListGitHubAccountTokenNamesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListGitHubAccountTokenNamesError>> ListGitHubAccountTokenNamesAsResult(ListGitHubAccountTokenNamesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGitHubAccountTokenNamesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -535,6 +570,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListOnPremisesInstances(ListOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListOnPremisesInstancesError>> ListOnPremisesInstancesAsResult(ListOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOnPremisesInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -550,6 +586,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `ListTagsForResource(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -565,6 +602,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `PutLifecycleEventHookExecutionStatus(PutLifecycleEventHookExecutionStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutLifecycleEventHookExecutionStatusError>> PutLifecycleEventHookExecutionStatusAsResult(PutLifecycleEventHookExecutionStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutLifecycleEventHookExecutionStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -580,6 +618,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `RegisterApplicationRevision(RegisterApplicationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RegisterApplicationRevisionError>> RegisterApplicationRevisionAsResult(RegisterApplicationRevisionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterApplicationRevisionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -595,6 +634,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `RegisterOnPremisesInstance(RegisterOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RegisterOnPremisesInstanceError>> RegisterOnPremisesInstanceAsResult(RegisterOnPremisesInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterOnPremisesInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -610,6 +650,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `RemoveTagsFromOnPremisesInstances(RemoveTagsFromOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveTagsFromOnPremisesInstancesError>> RemoveTagsFromOnPremisesInstancesAsResult(RemoveTagsFromOnPremisesInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveTagsFromOnPremisesInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -625,6 +666,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `SkipWaitTimeForInstanceTermination(SkipWaitTimeForInstanceTerminationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SkipWaitTimeForInstanceTerminationError>> SkipWaitTimeForInstanceTerminationAsResult(SkipWaitTimeForInstanceTerminationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SkipWaitTimeForInstanceTerminationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -640,6 +682,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `StopDeployment(StopDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StopDeploymentError>> StopDeploymentAsResult(StopDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -655,6 +698,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `TagResource(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagResourceError>> TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -670,6 +714,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `UntagResource(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagResourceError>> UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -685,6 +730,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `UpdateApplication2(UpdateApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateApplication2Error>> UpdateApplication2AsResult(UpdateApplication2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateApplication2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -700,6 +746,7 @@ Accessor: `client.AwsCodedeploy` · Source: `src/AmazonCodedeploy/Api/AwsCodedep
 - **Signature**: `UpdateDeploymentGroup(UpdateDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateDeploymentGroupError>> UpdateDeploymentGroupAsResult(UpdateDeploymentGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDeploymentGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
